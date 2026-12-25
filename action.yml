@@ -1,5 +1,5 @@
 name: "JS SEO Regression Check (noindex, canonical, schema)"
-description: "After every deploy, check your live pages in raw HTML and real Chrome. Fails the job if a deploy adds noindex, breaks canonicals or drops JSON-LD."
+description: "Trigger IndexSentinel deploy webhook and monitor indexability after deployment."
 author: "IndexSentinel"
 branding:
   icon: "shield"
