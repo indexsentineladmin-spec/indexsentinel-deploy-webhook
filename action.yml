@@ -1,0 +1,35 @@
+name: "JS SEO Regression Check (noindex, canonical, schema)"
+description: "After every deploy, check your live pages in raw HTML and real Chrome. Fails the job if a deploy adds noindex, breaks canonicals or drops JSON-LD."
+author: "IndexSentinel"
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  urls:
+    description: "Space- or newline-separated list of live URLs to check (max 5 on the free public endpoint)."
+    required: true
+  fail-on:
+    description: "Lowest severity that fails the job: critical, high, medium or never."
+    required: false
+    default: "high"
+  api-base:
+    description: "IndexSentinel base URL."
+    required: false
+    default: "https://indexsentinelapp.com"
+outputs:
+  status:
+    description: "clean, incident, partial (some URLs not checked) or skipped (none checked)"
+    value: ${{ steps.check.outputs.status }}
+  incidents:
+    description: "Number of incidents at or above fail-on"
+    value: ${{ steps.check.outputs.incidents }}
+runs:
+  using: "composite"
+  steps:
+    - id: check
+      shell: bash
+      env:
+        IS_URLS: ${{ inputs.urls }}
+        IS_FAIL_ON: ${{ inputs.fail-on }}
+        IS_API: ${{ inputs.api-base }}
+      run: python3 "${{ github.action_path }}/check.py"

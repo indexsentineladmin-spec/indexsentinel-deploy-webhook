@@ -1,0 +1,11 @@
+name: self-test
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          urls: https://example.com/
+          fail-on: critical
